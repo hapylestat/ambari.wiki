@@ -23,7 +23,7 @@ This would force git to checkout all refs directly as your heads
 Add cron task to execute 2 commands below: 
 
 - `git fetch gitbox`
-- `git push $(git branch)`
+- `git push github $(git branch)`
 
 or use such bash-script
 ```bash
