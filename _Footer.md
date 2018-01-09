@@ -1,0 +1,1 @@
+![](https://ambari.apache.org/images/apache-ambari-project.png)
