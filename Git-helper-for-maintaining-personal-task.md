@@ -1,4 +1,5 @@
 Set-up: 
+
 0. create file named **git-task.cmd** with content below instructions
 1. switch to repo **ambari**
 2. add git alias: git alias.task "!path/to/git-task.cmd"
