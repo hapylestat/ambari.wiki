@@ -8,9 +8,12 @@ To to this:
 - `git remote add gitbox https://gitbox.apache.org/repos/asf/ambari.git`
 - `git config -e`; Fix remote as following: 
 
-[remote "gitbox"]
-        url = https://gitbox.apache.org/repos/asf/ambari.git
-        fetch = +refs/heads/*:refs/heads/*
+```ini
+   [remote "gitbox"]
+         url = https://gitbox.apache.org/repos/asf/ambari.git
+         fetch = +refs/heads/*:refs/heads/*
+```
+
 Changes `fetch = +refs/heads/*:refs/remotes/gitbox/*` => `fetch = +refs/heads/*:refs/heads/*`
 
 This would force git to checkout all refs directly as your heads
@@ -22,5 +25,29 @@ Add cron task to execute 2 commands below:
 - `git fetch gitbox`
 - `git push $(git branch)`
 
+or use such bash-script
+```bash
+#!/bin/bash
 
+GIT_DIR=/git-data
+GIT_REPO=ambari
+GIT_REMOTE=gitbox
+GIT_GITHUB=github
+
+echo -n Syncing "$GIT_REPO" for "$GIT_REMOTE" remote...
+pushd $GIT_DIR/$GIT_REPO 1>/dev/null 2>&1
+/usr/bin/git fetch $GIT_REMOTE 1>/dev/null 2>&1
+if [ $? -eq 0 ]; then
+  echo OK
+else
+  echo FAILED
+fi
+
+REMOTES=$(git branch)
+
+echo -n Syncing to GitHub ....
+/usr/bin/git push ${GIT_GITHUB} $REMOTES
+
+popd 1>/dev/null 2>&1
+```
 
