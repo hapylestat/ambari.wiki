@@ -1,1 +1,6 @@
-Welcome to the ambari wiki!
+Sup! If you reading this, then you probably have time to check full index of articles here. 
+
+
+
+
+Have FUN!
