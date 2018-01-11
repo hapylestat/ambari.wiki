@@ -2,7 +2,7 @@ Such modules of Ambari using python modules like resource_management, ambari_com
 
 
 
-It strict recommended to create for Ambari project Python Virtual Env and use it for development. With setting PyEnv opens new possibility to create symlinks in site-packages to modules from git tree, not too elegant but it works. Script is below: 
+It's strict recommended to create for Ambari project Python Virtual Env and use it for development. With setting PyEnv opens new possibility to create symlinks in site-packages to modules from git tree, not too elegant but it works. Script is below: 
 
 ```cmd
 @echo off
